@@ -1,0 +1,199 @@
+[gd_scene load_steps=9 format=3 uid="uid://bgh831drkow6"]
+
+[ext_resource type="Script" uid="uid://u7kf54rr6ajk" path="res://scripts/day_summary.gd" id="1_3f5sj"]
+[ext_resource type="Texture2D" uid="uid://c5kmvbicmfky2" path="res://assets/textures/backgrounds/night_13.webp" id="2_0vqkn"]
+[ext_resource type="Texture2D" uid="uid://uje7bufipjdb" path="res://assets/textures/backgrounds/dop_night.webp" id="3_8520e"]
+[ext_resource type="FontFile" uid="uid://cgdap0tx1e1iy" path="res://assets/fonts/RubikBubbles-Regular.ttf" id="3_p1ge8"]
+[ext_resource type="Texture2D" uid="uid://c3dcgk82rlrpt" path="res://assets/textures/Button.webp" id="5_0vqkn"]
+[ext_resource type="FontFile" uid="uid://brphb7yjxucem" path="res://assets/fonts/Gudea-Bold.ttf" id="5_p1ge8"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_p1ge8"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8520e"]
+
+[node name="DaySummary" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_3f5sj")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = 2.0
+offset_right = 1283.0
+offset_bottom = 719.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_0vqkn")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Background2" type="TextureRect" parent="."]
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = 2.0
+offset_right = 1283.0
+offset_bottom = 719.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_8520e")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="DayLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 3.0
+offset_top = 95.0
+offset_right = 1279.0
+offset_bottom = 126.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.321569, 0.247059, 0.168627, 1)
+theme_override_fonts/font = ExtResource("3_p1ge8")
+theme_override_font_sizes/font_size = 25
+text = "Рабочий день X пройден"
+horizontal_alignment = 1
+
+[node name="NightText" type="Label" parent="."]
+modulate = Color(0.321569, 0.247059, 0.168627, 1)
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 6.0
+offset_top = 201.0
+offset_right = 1282.0
+offset_bottom = 224.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0.321569, 0.247059, 0.168627, 1)
+theme_override_fonts/font = ExtResource("5_p1ge8")
+theme_override_font_sizes/font_size = 28
+text = "Сегодня ночью..."
+horizontal_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 1.0
+offset_top = 276.0
+offset_right = 1281.0
+offset_bottom = 307.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.321569, 0.247059, 0.168627, 1)
+theme_override_fonts/font = ExtResource("5_p1ge8")
+theme_override_font_sizes/font_size = 28
+text = "Очки: ..."
+horizontal_alignment = 1
+
+[node name="ReputationLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 2.0
+offset_top = 348.0
+offset_right = 1285.0
+offset_bottom = 379.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.321569, 0.247059, 0.168627, 1)
+theme_override_fonts/font = ExtResource("5_p1ge8")
+theme_override_font_sizes/font_size = 28
+text = "Репутация: ..."
+horizontal_alignment = 1
+
+[node name="ContinueButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 519.0
+offset_top = 541.0
+offset_right = 847.0
+offset_bottom = 662.0
+scale = Vector2(0.8, 0.8)
+theme_override_colors/font_color = Color(0.21, 0.13629, 0.0462, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.68, 0.56984, 0.4352, 1)
+theme_override_fonts/font = ExtResource("3_p1ge8")
+theme_override_font_sizes/font_size = 35
+theme_override_styles/focus = SubResource("StyleBoxEmpty_p1ge8")
+text = "Продолжить"
+icon = ExtResource("5_0vqkn")
+flat = true
+icon_alignment = 1
+
+[node name="StoryText" type="RichTextLabel" parent="."]
+visible = false
+z_index = 2
+layout_mode = 0
+offset_left = 336.0
+offset_top = 177.0
+offset_right = 948.0
+offset_bottom = 277.0
+theme_override_colors/default_color = Color(0.321569, 0.247059, 0.168627, 1)
+theme_override_fonts/normal_font = ExtResource("5_p1ge8")
+theme_override_font_sizes/normal_font_size = 23
+bbcode_enabled = true
+text = "sgfgsdfgsfg"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="MainStoryLabel" type="RichTextLabel" parent="."]
+visible = false
+z_index = 2
+layout_mode = 0
+offset_left = 328.0
+offset_top = 359.0
+offset_right = 940.0
+offset_bottom = 484.0
+theme_override_colors/default_color = Color(0.321569, 0.247059, 0.168627, 1)
+theme_override_fonts/normal_font = ExtResource("5_p1ge8")
+theme_override_font_sizes/normal_font_size = 23
+bbcode_enabled = true
+text = "sgfgsdfgsfg"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="RatingLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 3.0
+offset_top = 429.0
+offset_right = 1283.0
+offset_bottom = 460.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.321569, 0.247059, 0.168627, 1)
+theme_override_fonts/font = ExtResource("3_p1ge8")
+theme_override_font_sizes/font_size = 25
+text = "Оценка: ..."
+horizontal_alignment = 1
+
+[node name="NextDayButton" type="Button" parent="."]
+z_index = 2
+layout_mode = 0
+offset_left = 535.0
+offset_top = 633.0
+offset_right = 863.0
+offset_bottom = 754.0
+scale = Vector2(0.7, 0.7)
+theme_override_colors/font_color = Color(0.12, 0.07788, 0.0264, 1)
+theme_override_colors/font_focus_color = Color(0.65, 0.585217, 0.481, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_p1ge8")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/focus = SubResource("StyleBoxEmpty_8520e")
+text = "Следующий день"
+icon = ExtResource("5_0vqkn")
+flat = true
+icon_alignment = 1
+
+[connection signal="pressed" from="ContinueButton" to="." method="_on_continue_pressed"]
+[connection signal="pressed" from="NextDayButton" to="." method="_on_next_day_pressed"]

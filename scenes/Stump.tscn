@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=3 uid="uid://bfqxtfr81de6x"]
+
+[ext_resource type="Script" uid="uid://d3dit2nuohwd1" path="res://scripts/Stump.gd" id="1_tbbbh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h10iw"]
+size = Vector2(195, 48)
+
+[node name="Stump" type="Area2D"]
+script = ExtResource("1_tbbbh")
+
+[node name="StumpSprite" type="Sprite2D" parent="."]
+scale = Vector2(0.18, 0.18)
+
+[node name="Label" type="Label" parent="."]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-15.5, -25)
+shape = SubResource("RectangleShape2D_h10iw")
+
+[node name="TabletSprite" type="Sprite2D" parent="."]
+
+[node name="HighlightSprite" type="Sprite2D" parent="."]
+visible = false

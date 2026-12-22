@@ -1,0 +1,110 @@
+[gd_scene load_steps=18 format=3 uid="uid://wkrcp7wio5v8"]
+
+[ext_resource type="Script" uid="uid://dgpv1jiait12c" path="res://scripts/scrolling_background.gd" id="1_1ugyy"]
+[ext_resource type="Texture2D" uid="uid://dm7822ufjyqmc" path="res://assets/textures/sky.webp" id="1_q42cc"]
+[ext_resource type="Texture2D" uid="uid://dasjf3dqsdkwb" path="res://assets/textures/land.webp" id="1_xc83g"]
+[ext_resource type="Texture2D" uid="uid://cbvg0cn6qvm80" path="res://assets/textures/forest.webp" id="2_cjh7h"]
+[ext_resource type="Texture2D" uid="uid://dowsi8j1ngfhe" path="res://assets/textures/table.webp" id="2_l4a42"]
+[ext_resource type="Shader" uid="uid://cbcmjgbarfk2v" path="res://assets/shaders/shaders.gdshader" id="3_ierw5"]
+[ext_resource type="Texture2D" uid="uid://bq7ewhcihhnyv" path="res://assets/textures/Stump/stump_beavers.png" id="3_k2cft"]
+[ext_resource type="Texture2D" uid="uid://c71k4n3ww8bau" path="res://assets/textures/shelf.webp" id="3_toqio"]
+[ext_resource type="Texture2D" uid="uid://bp37a0x3sot42" path="res://assets/textures/Stump/stump_wolves.png" id="4_cjh7h"]
+[ext_resource type="Texture2D" uid="uid://cw6phr3pm2vq4" path="res://assets/textures/letter.png" id="4_l4a42"]
+[ext_resource type="Texture2D" uid="uid://7r5lo1pkqa1d" path="res://assets/textures/bush1.png" id="4_q5aj4"]
+[ext_resource type="Texture2D" uid="uid://dpvpkdldwbdq" path="res://assets/textures/bush2.png" id="5_cjh7h"]
+[ext_resource type="Texture2D" uid="uid://bfkt8ndoou74c" path="res://assets/textures/Lens.png" id="6_xh1am"]
+[ext_resource type="Texture2D" uid="uid://cjjv4utji2fxl" path="res://assets/textures/Stump/stump_bears.png" id="10_1ugyy"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0t8bo"]
+shader = ExtResource("3_ierw5")
+shader_parameter/wind_strength = 0.015
+shader_parameter/wind_speed = 0.815
+shader_parameter/wave_density = 6.079
+shader_parameter/bend_curve = 1.689
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ierw5"]
+shader = ExtResource("3_ierw5")
+shader_parameter/wind_strength = 0.02
+shader_parameter/wind_speed = 1.228
+shader_parameter/wave_density = 10.02
+shader_parameter/bend_curve = 1.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_avw2q"]
+shader = ExtResource("3_ierw5")
+shader_parameter/wind_strength = 0.04
+shader_parameter/wind_speed = 1.265
+shader_parameter/wave_density = 9.922
+shader_parameter/bend_curve = 1.594
+
+[node name="Shaders" type="Node2D"]
+
+[node name="ScrollingBackground" type="Node2D" parent="."]
+script = ExtResource("1_1ugyy")
+
+[node name="Sky" type="Sprite2D" parent="ScrollingBackground"]
+position = Vector2(639, 117)
+scale = Vector2(1.01432, 0.871094)
+texture = ExtResource("1_q42cc")
+
+[node name="Sky2" type="Sprite2D" parent="ScrollingBackground"]
+position = Vector2(2207.35, 117)
+scale = Vector2(-1.0278, 0.871094)
+texture = ExtResource("1_q42cc")
+
+[node name="Forest" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_0t8bo")
+position = Vector2(576, 128)
+scale = Vector2(0.736979, 0.527344)
+texture = ExtResource("2_cjh7h")
+
+[node name="Land" type="Sprite2D" parent="."]
+position = Vector2(608.5, 331)
+scale = Vector2(0.884766, 0.816406)
+texture = ExtResource("1_xc83g")
+
+[node name="StumpBeavers" type="Sprite2D" parent="."]
+position = Vector2(300, 266)
+scale = Vector2(0.131333, 0.131818)
+texture = ExtResource("3_k2cft")
+
+[node name="StumpWolves" type="Sprite2D" parent="."]
+position = Vector2(836.688, 261.688)
+scale = Vector2(0.140212, 0.125568)
+texture = ExtResource("4_cjh7h")
+
+[node name="StumpBears" type="Sprite2D" parent="."]
+position = Vector2(571, 258)
+scale = Vector2(0.140143, 0.141234)
+texture = ExtResource("10_1ugyy")
+
+[node name="Bush1" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_ierw5")
+position = Vector2(1103, 324)
+scale = Vector2(0.147892, 0.13827)
+texture = ExtResource("4_q5aj4")
+
+[node name="Bush2" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_avw2q")
+position = Vector2(55, 330)
+scale = Vector2(0.142622, 0.148755)
+texture = ExtResource("5_cjh7h")
+
+[node name="Table" type="Sprite2D" parent="."]
+position = Vector2(579, 385)
+scale = Vector2(0.750651, 0.558105)
+texture = ExtResource("2_l4a42")
+
+[node name="Shelf" type="Sprite2D" parent="."]
+position = Vector2(301, 448)
+scale = Vector2(0.435221, 0.448242)
+texture = ExtResource("3_toqio")
+
+[node name="Letter" type="Sprite2D" parent="."]
+position = Vector2(160, 573)
+scale = Vector2(0.0888672, 0.100639)
+texture = ExtResource("4_l4a42")
+
+[node name="lens" type="Sprite2D" parent="."]
+position = Vector2(575.5, 328.5)
+scale = Vector2(0.751953, 0.633789)
+texture = ExtResource("6_xh1am")

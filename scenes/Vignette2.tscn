@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://cl2meh17jgl45"]
+
+[ext_resource type="Shader" uid="uid://cdrcbvblig8kv" path="res://assets/shaders/vignette.gdshader" id="1_bt2ii"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_l1qcr"]
+shader = ExtResource("1_bt2ii")
+shader_parameter/intensity = 1.0
+shader_parameter/softness = 0.609
+
+[node name="Vignette2" type="ColorRect"]
+material = SubResource("ShaderMaterial_l1qcr")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)

@@ -1,0 +1,61 @@
+[gd_scene load_steps=4 format=3 uid="uid://c12pf7o6q7eap"]
+
+[ext_resource type="Script" uid="uid://deurk2akqmjul" path="res://scripts/ending.gd" id="1_fnpsr"]
+[ext_resource type="Texture2D" uid="uid://caiwm57nmklls" path="res://assets/textures/backgrounds/night_06.jpg" id="1_tpy27"]
+[ext_resource type="PackedScene" uid="uid://bhhhx77l4ana2" path="res://scenes/Vignette.tscn" id="2_4xsa7"]
+
+[node name="Ending" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_fnpsr")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 2448.0
+offset_bottom = 1784.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_tpy27")
+stretch_mode = 6
+
+[node name="DarkOverlay" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Vignette" parent="." instance=ExtResource("2_4xsa7")]
+visible = false
+
+[node name="TitleLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 492.0
+offset_top = 108.0
+offset_right = 709.0
+offset_bottom = 131.0
+text = "Концовка 1 из 2 пройдена!"
+
+[node name="EndingText" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 489.0
+offset_top = 218.0
+offset_right = 827.0
+offset_bottom = 565.0
+
+[node name="StatsLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 501.0
+offset_top = 177.0
+offset_right = 684.0
+offset_bottom = 200.0
+text = "Очки: X | Репутация: Y"
+
+[node name="RestartButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 489.0
+offset_top = 594.0
+offset_right = 686.0
+offset_bottom = 650.0
+text = "Начать заново"

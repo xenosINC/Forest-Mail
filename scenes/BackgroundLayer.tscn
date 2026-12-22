@@ -1,0 +1,70 @@
+[gd_scene load_steps=8 format=3 uid="uid://cueq1hy3n0m02"]
+
+[ext_resource type="Texture2D" uid="uid://cbvg0cn6qvm80" path="res://assets/textures/forest.webp" id="3_rynsv"]
+[ext_resource type="Texture2D" uid="uid://dasjf3dqsdkwb" path="res://assets/textures/land.webp" id="4_fv886"]
+[ext_resource type="Shader" uid="uid://cbcmjgbarfk2v" path="res://assets/shaders/shaders.gdshader" id="5_v85im"]
+[ext_resource type="Shader" uid="uid://8bkflpjpeqf8" path="res://assets/shaders/scroll_loop.gdshader" id="9_mfvse"]
+[ext_resource type="Texture2D" uid="uid://bp6vi4wqhe4hn" path="res://assets/textures/sky4.png" id="9_ovnn2"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wfkvy"]
+shader = ExtResource("9_mfvse")
+shader_parameter/speed_x = 0.0200001
+shader_parameter/speed_y = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mfvse"]
+shader = ExtResource("5_v85im")
+shader_parameter/wind_strength = 0.02
+shader_parameter/wind_speed = 0.815
+shader_parameter/wave_density = 5.011
+shader_parameter/bend_curve = 1.72
+
+[node name="BackgroundLayer" type="CanvasLayer"]
+layer = -10
+
+[node name="Sky2" type="TextureRect" parent="."]
+modulate = Color(0.59, 0.569547, 0.5428, 1)
+material = SubResource("ShaderMaterial_wfkvy")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 126.0
+offset_top = -208.0
+offset_right = 1662.0
+offset_bottom = 816.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("9_ovnn2")
+stretch_mode = 6
+flip_h = true
+
+[node name="Forest" type="TextureRect" parent="."]
+material = SubResource("ShaderMaterial_mfvse")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -5.0
+offset_top = -227.0
+offset_right = 1531.0
+offset_bottom = 431.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.46, 0.46)
+mouse_filter = 2
+texture = ExtResource("3_rynsv")
+stretch_mode = 6
+
+[node name="Ground2" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -28.0
+offset_top = -64.0
+offset_right = 1508.0
+offset_bottom = 1128.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.49, 0.49)
+mouse_filter = 2
+texture = ExtResource("4_fv886")
+stretch_mode = 6

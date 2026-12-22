@@ -1,0 +1,69 @@
+[gd_scene load_steps=12 format=3 uid="uid://c25nnyhe56vyh"]
+
+[ext_resource type="Script" uid="uid://1k4ofo2fsc3w" path="res://scripts/Letter.gd" id="1_411j1"]
+[ext_resource type="Texture2D" uid="uid://b8g5ftxjnnwf5" path="res://assets/textures/letter.webp" id="2_nllnb"]
+[ext_resource type="Texture2D" uid="uid://c6bu7rx0c4yi2" path="res://assets/textures/letter_detailed.webp" id="3_a18ka"]
+[ext_resource type="Texture2D" uid="uid://cie2h1c2ldn5j" path="res://assets/textures/OpenLetter3.png" id="4_i382k"]
+[ext_resource type="Texture2D" uid="uid://bm4eqb87erdqc" path="res://assets/textures/OpenLetter.webp" id="5_a18ka"]
+[ext_resource type="Texture2D" uid="uid://4huwgp44v07g" path="res://assets/textures/OpenLetter2.webp" id="6_bwjek"]
+[ext_resource type="Texture2D" uid="uid://dc1du44ho88fd" path="res://assets/textures/Stamps/boar_stamp.png" id="6_i382k"]
+[ext_resource type="Texture2D" uid="uid://cy0ta2ynk011j" path="res://assets/textures/Stamps/StampSmall.webp" id="6_nllnb"]
+[ext_resource type="FontFile" uid="uid://brphb7yjxucem" path="res://assets/fonts/Gudea-Bold.ttf" id="9_bwjek"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_flwo1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2t2cd"]
+size = Vector2(89, 53)
+
+[node name="Letter" type="Area2D"]
+script = ExtResource("1_411j1")
+envelope_simple = ExtResource("2_nllnb")
+envelope_detailed = ExtResource("3_a18ka")
+envelope_opened = ExtResource("4_i382k")
+envelope_opened_short = ExtResource("5_a18ka")
+envelope_opened_medium = ExtResource("6_bwjek")
+envelope_opened_long = ExtResource("4_i382k")
+
+[node name="EnvelopeSprite" type="Sprite2D" parent="."]
+position = Vector2(-3.1, 0)
+scale = Vector2(0.0939453, 0.1)
+texture = SubResource("CompressedTexture2D_flwo1")
+
+[node name="StampSimple" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(24, 14)
+scale = Vector2(0.02, 0.02)
+texture = ExtResource("6_nllnb")
+
+[node name="StampDetail" type="Sprite2D" parent="."]
+position = Vector2(50, 15)
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("6_i382k")
+
+[node name="LetterText" type="RichTextLabel" parent="."]
+z_index = 66
+offset_left = -71.0
+offset_top = -81.0
+offset_right = 144.0
+offset_bottom = 202.0
+scale = Vector2(0.65, 0.65)
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.188235, 0.188235, 0.192157, 1)
+theme_override_colors/font_outline_color = Color(0.976471, 0.878431, 0.654902, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/normal_font = ExtResource("9_bwjek")
+theme_override_font_sizes/normal_font_size = 16
+bbcode_enabled = true
+scroll_active = false
+autowrap_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-0.5, -0.5)
+shape = SubResource("RectangleShape2D_2t2cd")
+
+[node name="Highlight" type="Sprite2D" parent="."]
+visible = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]

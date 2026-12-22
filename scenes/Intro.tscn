@@ -1,0 +1,63 @@
+[gd_scene load_steps=10 format=3 uid="uid://b2boc575520l3"]
+
+[ext_resource type="Script" uid="uid://cg3o0f3xhxlv8" path="res://scripts/intro.gd" id="1_45dpb"]
+[ext_resource type="Texture2D" uid="uid://7xda1nd5w21x" path="res://assets/textures/comic_book/page1.webp" id="2_nukyp"]
+[ext_resource type="Texture2D" uid="uid://bkdg58oaupv6g" path="res://assets/textures/comic_book/page2.webp" id="3_5cmrq"]
+[ext_resource type="Texture2D" uid="uid://bkcil75rrwckp" path="res://assets/textures/comic_book/page3.webp" id="4_ioboe"]
+[ext_resource type="Texture2D" uid="uid://ptiu13u1y7o4" path="res://assets/textures/comic_book/page4.webp" id="5_0pkee"]
+[ext_resource type="Texture2D" uid="uid://c8ajl7slqnca7" path="res://assets/textures/comic_book/page5.webp" id="6_am45r"]
+[ext_resource type="Texture2D" uid="uid://ndpps7xj515b" path="res://assets/textures/comic_book/page6.webp" id="7_qgecb"]
+[ext_resource type="Texture2D" uid="uid://de6421dm0hibs" path="res://assets/textures/comic_book/page7.webp" id="8_2j8jq"]
+[ext_resource type="Texture2D" uid="uid://chq5hdakn2n65" path="res://assets/textures/comic_book/page8.webp" id="9_8wn1g"]
+
+[node name="Intro" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_45dpb")
+images = Array[Texture2D]([ExtResource("2_nukyp"), ExtResource("3_5cmrq"), ExtResource("4_ioboe"), ExtResource("5_0pkee"), ExtResource("6_am45r"), ExtResource("7_qgecb"), ExtResource("8_2j8jq"), ExtResource("9_8wn1g")])
+texts = Array[String](["Вёз письма. Важные. Очень", "Вёз письма. Важные. Очень", "Гравитация сказала \"привет\"", "Гравитация сказала \"привет\"", "Гравитация сказала \"привет\"", "В шоке закинул всё подряд. А потом уехал. И даже не оглянулся", "В шоке закинул всё подряд. А потом уехал. И даже не оглянулся", "В шоке закинул всё подряд. А потом уехал. И даже не оглянулся"])
+
+[node name="DarkBackground" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="ImageDisplay" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 447.0
+offset_top = 150.0
+offset_right = 1563.0
+offset_bottom = 1551.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("3_5cmrq")
+stretch_mode = 5
+
+[node name="StoryLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 581.0
+offset_top = 32.0
+offset_right = 621.0
+offset_bottom = 55.0
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="SkipButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1118.0
+offset_top = 651.0
+offset_right = 1235.0
+offset_bottom = 682.0
+text = "Пропустить »"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]

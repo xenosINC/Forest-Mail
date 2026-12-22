@@ -1,0 +1,430 @@
+[gd_scene load_steps=38 format=3 uid="uid://bpvtfqgjxwtl5"]
+
+[ext_resource type="Script" uid="uid://0k0tnhqdf0q4" path="res://scripts/Main.gd" id="1_85g3d"]
+[ext_resource type="Texture2D" uid="uid://dowsi8j1ngfhe" path="res://assets/textures/table.webp" id="1_o5qli"]
+[ext_resource type="PackedScene" uid="uid://c25nnyhe56vyh" path="res://scenes/Letter.tscn" id="2_a8y0u"]
+[ext_resource type="PackedScene" uid="uid://cueq1hy3n0m02" path="res://scenes/BackgroundLayer.tscn" id="2_dp3eg"]
+[ext_resource type="PackedScene" uid="uid://bfqxtfr81de6x" path="res://scenes/Stump.tscn" id="3_sugp2"]
+[ext_resource type="Script" uid="uid://caix7tqu5wdcq" path="res://scripts/IntroLayer.gd" id="4_pm3ni"]
+[ext_resource type="Texture2D" uid="uid://7xda1nd5w21x" path="res://assets/textures/comic_book/page1.webp" id="5_c6pm6"]
+[ext_resource type="Shader" uid="uid://cbcmjgbarfk2v" path="res://assets/shaders/shaders.gdshader" id="5_muem4"]
+[ext_resource type="Texture2D" uid="uid://bkdg58oaupv6g" path="res://assets/textures/comic_book/page2.webp" id="6_5he1u"]
+[ext_resource type="Texture2D" uid="uid://bkcil75rrwckp" path="res://assets/textures/comic_book/page3.webp" id="7_5poiv"]
+[ext_resource type="Texture2D" uid="uid://ptiu13u1y7o4" path="res://assets/textures/comic_book/page4.webp" id="8_2cjbq"]
+[ext_resource type="Texture2D" uid="uid://c8ajl7slqnca7" path="res://assets/textures/comic_book/page5.webp" id="9_chjal"]
+[ext_resource type="Script" uid="uid://bhx2l5o1sonbd" path="res://scripts/TableManager.gd" id="9_dp3eg"]
+[ext_resource type="Texture2D" uid="uid://ndpps7xj515b" path="res://assets/textures/comic_book/page6.webp" id="10_cjqg0"]
+[ext_resource type="Texture2D" uid="uid://de6421dm0hibs" path="res://assets/textures/comic_book/page7.webp" id="11_vchkt"]
+[ext_resource type="Texture2D" uid="uid://chq5hdakn2n65" path="res://assets/textures/comic_book/page8.webp" id="12_txyw0"]
+[ext_resource type="AudioStream" uid="uid://4wy5h340uq3h" path="res://assets/sounds/pencil5.ogg" id="13_5q0nq"]
+[ext_resource type="AudioStream" uid="uid://c5lkj25vw1pgo" path="res://assets/sounds/pencil4.ogg" id="14_dgi5k"]
+[ext_resource type="AudioStream" uid="uid://c60pegggi6w0q" path="res://assets/sounds/pencil7.ogg" id="15_j8jky"]
+[ext_resource type="AudioStream" uid="uid://05x6fcg12meh" path="res://assets/sounds/pencil2.ogg" id="16_kmb1v"]
+[ext_resource type="PackedScene" uid="uid://bhhhx77l4ana2" path="res://scenes/Vignette.tscn" id="17_muem4"]
+[ext_resource type="Texture2D" uid="uid://defes1hiqak7f" path="res://assets/textures/liner.webp" id="17_pibwh"]
+[ext_resource type="FontFile" uid="uid://brphb7yjxucem" path="res://assets/fonts/Gudea-Bold.ttf" id="18_dgi5k"]
+[ext_resource type="FontFile" uid="uid://cgdap0tx1e1iy" path="res://assets/fonts/RubikBubbles-Regular.ttf" id="18_fuf3a"]
+[ext_resource type="PackedScene" uid="uid://cl2meh17jgl45" path="res://scenes/Vignette2.tscn" id="19_0ld40"]
+[ext_resource type="Texture2D" uid="uid://c3dcgk82rlrpt" path="res://assets/textures/Button.webp" id="19_c6pm6"]
+[ext_resource type="Texture2D" uid="uid://dyua85b5jccao" path="res://assets/textures/bush1.webp" id="22_pibwh"]
+[ext_resource type="Texture2D" uid="uid://bxqm3rtuagpc3" path="res://assets/textures/bush2.webp" id="23_c6pm6"]
+[ext_resource type="Texture2D" uid="uid://bxo2plqvfidnx" path="res://assets/textures/shelf.png" id="27_5q0nq"]
+[ext_resource type="Texture2D" uid="uid://y5b62cxyk6r4" path="res://assets/textures/UI_day.png" id="31_c6pm6"]
+[ext_resource type="Texture2D" uid="uid://bstowodwugrvu" path="res://assets/textures/UI_star.png" id="32_5he1u"]
+[ext_resource type="AudioStream" uid="uid://bvshsnsyk756c" path="res://assets/sounds/letter_appear.ogg" id="32_5q0nq"]
+[ext_resource type="Texture2D" uid="uid://g7g3a8osjynf" path="res://assets/textures/Lens.webp" id="38_5poiv"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5q0nq"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dp3eg"]
+shader = ExtResource("5_muem4")
+shader_parameter/wind_strength = 0.028
+shader_parameter/wind_speed = 2.5
+shader_parameter/wave_density = 1.004
+shader_parameter/bend_curve = 1.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0ld40"]
+shader = ExtResource("5_muem4")
+shader_parameter/wind_strength = 0.03
+shader_parameter/wind_speed = 2.641
+shader_parameter/wave_density = 1.0
+shader_parameter/bend_curve = 0.965
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dgi5k"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_85g3d")
+letter_scene = ExtResource("2_a8y0u")
+stump_scene = ExtResource("3_sugp2")
+
+[node name="IntroLayer" type="CanvasLayer" parent="."]
+layer = 120
+script = ExtResource("4_pm3ni")
+images = Array[Texture2D]([ExtResource("5_c6pm6"), ExtResource("6_5he1u"), ExtResource("7_5poiv"), ExtResource("8_2cjbq"), ExtResource("9_chjal"), ExtResource("10_cjqg0"), ExtResource("11_vchkt"), ExtResource("12_txyw0")])
+texts = Array[String](["Вёз письма. Важные. Очень", "Вёз письма. Важные. Очень", "Гравитация сказала \"привет\"", "Гравитация сказала \"привет\"", "Гравитация сказала \"привет\"", "Закинул всё подряд и уехал. ", "Закинул всё подряд и уехал.", "Даже не оглянулся"])
+pencil_sounds = Array[AudioStream]([ExtResource("13_5q0nq"), ExtResource("14_dgi5k"), ExtResource("15_j8jky"), ExtResource("16_kmb1v")])
+
+[node name="DarkBg" type="ColorRect" parent="IntroLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.85098)
+
+[node name="ImageDisplay1" type="TextureRect" parent="IntroLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -215.0
+offset_top = -251.0
+offset_right = 901.0
+offset_bottom = 1150.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("8_2cjbq")
+
+[node name="ImageDisplay2" type="TextureRect" parent="IntroLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -215.0
+offset_top = -251.0
+offset_right = 901.0
+offset_bottom = 1150.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.4, 0.4)
+
+[node name="liner" type="TextureRect" parent="IntroLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -500.0
+offset_top = -349.0
+offset_right = 1146.0
+offset_bottom = -143.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("17_pibwh")
+stretch_mode = 5
+
+[node name="StoryLabel" type="Label" parent="IntroLayer"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 114.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.819608, 0.686275, 0.533333, 1)
+theme_override_fonts/font = ExtResource("18_dgi5k")
+theme_override_font_sizes/font_size = 34
+text = "hghjghg"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SkipButton" type="Button" parent="IntroLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1003.0
+offset_top = 606.0
+offset_right = 51.0
+offset_bottom = 7.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.7, 0.7)
+theme_override_colors/font_color = Color(0.25, 0.158333, 0, 1)
+theme_override_fonts/font = ExtResource("18_fuf3a")
+theme_override_font_sizes/font_size = 34
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5q0nq")
+text = "ПРОПУСТИТЬ"
+icon = ExtResource("19_c6pm6")
+icon_alignment = 1
+
+[node name="BackgroundLayer" parent="." instance=ExtResource("2_dp3eg")]
+layer = -5
+
+[node name="Stumps" type="Node2D" parent="."]
+visible = false
+z_index = 1
+
+[node name="Stump1" parent="Stumps" instance=ExtResource("3_sugp2")]
+
+[node name="Stump2" parent="Stumps" instance=ExtResource("3_sugp2")]
+
+[node name="Stump3" parent="Stumps" instance=ExtResource("3_sugp2")]
+
+[node name="ShelfSlots" type="Node2D" parent="."]
+visible = false
+position = Vector2(144.605, 636.38)
+
+[node name="ShelfSlots2" type="Node2D" parent="."]
+visible = false
+position = Vector2(240, 636.38)
+
+[node name="ShelfSlots3" type="Node2D" parent="."]
+visible = false
+position = Vector2(332, 636.38)
+
+[node name="ShelfSlots4" type="Node2D" parent="."]
+visible = false
+position = Vector2(431, 636.38)
+
+[node name="ShelfSlots5" type="Node2D" parent="."]
+visible = false
+position = Vector2(532, 636.38)
+
+[node name="Bushes" type="Node2D" parent="."]
+z_index = 11
+
+[node name="bush1" type="Sprite2D" parent="Bushes"]
+material = SubResource("ShaderMaterial_dp3eg")
+position = Vector2(113, 382)
+scale = Vector2(0.115613, 0.134076)
+texture = ExtResource("22_pibwh")
+
+[node name="bush2" type="Sprite2D" parent="Bushes"]
+material = SubResource("ShaderMaterial_0ld40")
+position = Vector2(1183, 398)
+scale = Vector2(0.130107, 0.160311)
+texture = ExtResource("23_c6pm6")
+
+[node name="LettersContainer" type="Node2D" parent="."]
+z_index = 32
+
+[node name="Table" type="TextureRect" parent="."]
+z_index = 30
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -2.0
+offset_top = 153.0
+offset_right = 1.265
+offset_bottom = 154.46
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(393.245, 393.245)
+mouse_filter = 2
+texture = ExtResource("1_o5qli")
+expand_mode = 2
+stretch_mode = 6
+script = ExtResource("9_dp3eg")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ReadingArea" type="Marker2D" parent="."]
+position = Vector2(613, 494)
+
+[node name="Shelf" type="Node2D" parent="."]
+z_index = 70
+
+[node name="Sprite2D" type="Sprite2D" parent="Shelf"]
+z_index = 30
+position = Vector2(392.06, 595.805)
+scale = Vector2(0.404, 0.34)
+texture = ExtResource("27_5q0nq")
+
+[node name="Vignette" parent="." instance=ExtResource("17_muem4")]
+layer = 35
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="Vignette3" parent="CanvasLayer2" instance=ExtResource("19_0ld40")]
+z_index = 60
+
+[node name="UI" type="CanvasLayer" parent="."]
+layer = 36
+
+[node name="TopBar" type="HBoxContainer" parent="UI"]
+visible = false
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ScoreLabel" type="Label" parent="UI/TopBar"]
+layout_mode = 2
+text = "Очки: 0"
+
+[node name="LettersCountLabel" type="Label" parent="UI/TopBar"]
+layout_mode = 2
+
+[node name="ProgressLabel" type="Label" parent="UI/TopBar"]
+layout_mode = 2
+text = "Осталось: 7"
+
+[node name="HintLabel" type="Label" parent="UI"]
+visible = false
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="DeferButton" type="Button" parent="UI"]
+visible = false
+offset_left = 384.0
+offset_right = 392.0
+offset_bottom = 40.0
+
+[node name="ScoreLabel" type="Label" parent="UI"]
+visible = false
+offset_left = 4.0
+offset_top = 97.0
+offset_right = 44.0
+offset_bottom = 120.0
+
+[node name="DayBoxContainer" type="HBoxContainer" parent="UI"]
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(0.7, 0.7)
+pivot_offset = Vector2(32.305, 27.2)
+
+[node name="TextureRect" type="TextureRect" parent="UI/DayBoxContainer"]
+layout_mode = 2
+texture = ExtResource("31_c6pm6")
+
+[node name="Control" type="Control" parent="UI/DayBoxContainer"]
+layout_mode = 2
+
+[node name="DayLabel" type="Label" parent="UI/DayBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.996078, 0.819608, 0.670588, 1)
+theme_override_fonts/font = ExtResource("18_dgi5k")
+theme_override_font_sizes/font_size = 26
+text = "День 1 / 5"
+
+[node name="RepBoxContainer" type="HBoxContainer" parent="UI"]
+offset_top = 53.0
+offset_right = 125.0
+offset_bottom = 93.0
+scale = Vector2(0.7, 0.7)
+pivot_offset = Vector2(38.32, 0)
+
+[node name="TextureRect" type="TextureRect" parent="UI/RepBoxContainer"]
+layout_mode = 2
+texture = ExtResource("32_5he1u")
+
+[node name="Control2" type="Control" parent="UI/RepBoxContainer"]
+layout_mode = 2
+
+[node name="ReputationLabel" type="Label" parent="UI/RepBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.823529, 0.670588, 1)
+theme_override_fonts/font = ExtResource("18_dgi5k")
+theme_override_font_sizes/font_size = 26
+text = "Репутация:  10"
+vertical_alignment = 1
+
+[node name="PostponeButton" type="Button" parent="UI"]
+z_index = 100
+offset_left = 1102.0
+offset_top = 77.0
+offset_right = 1430.0
+offset_bottom = 198.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_disabled_color = Color(0.211765, 0.137255, 0.0470588, 1)
+theme_override_colors/font_hover_color = Color(0.96, 0.81744, 0.6432, 0.952941)
+theme_override_colors/font_color = Color(0.21, 0.13629, 0.0462, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.211765, 0.137255, 0.0470588, 1)
+theme_override_fonts/font = ExtResource("18_fuf3a")
+theme_override_font_sizes/font_size = 46
+theme_override_styles/focus = SubResource("StyleBoxEmpty_dgi5k")
+text = "Отложить"
+icon = ExtResource("19_c6pm6")
+flat = true
+icon_alignment = 1
+
+[node name="EndDayPanel" type="Control" parent="UI"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PostponeLabel" type="Label" parent="UI"]
+offset_left = 626.0
+offset_top = 48.0
+offset_right = 666.0
+offset_bottom = 71.0
+theme_override_fonts/font = ExtResource("18_dgi5k")
+
+[node name="HintButton" type="Button" parent="UI"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 464.0
+offset_top = -709.0
+offset_right = 792.0
+offset_bottom = -587.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0.25098, 0.156863, 0, 1)
+theme_override_fonts/font = ExtResource("18_fuf3a")
+theme_override_font_sizes/font_size = 35
+text = "ПОДСКАЗКА"
+icon = ExtResource("19_c6pm6")
+flat = true
+icon_alignment = 1
+
+[node name="LetterAppearSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("32_5q0nq")
+
+[node name="LetterView" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="Panel" type="PanelContainer" parent="LetterView"]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="MarginContainer" type="MarginContainer" parent="LetterView/Panel"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LetterView/Panel/MarginContainer"]
+layout_mode = 2
+
+[node name="SenderLabel" type="Label" parent="LetterView/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="AddressLabel" type="Label" parent="LetterView/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="BodyLabel" type="Label" parent="LetterView/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="CloseButton" type="Button" parent="LetterView/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="DarkOverlay" type="ColorRect" parent="CanvasLayer"]
+visible = false
+z_index = 10
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.624)
+
+[node name="Vignette2" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(641.11, 363.825)
+scale = Vector2(0.835, 0.70083)
+texture = ExtResource("38_5poiv")
+
+[node name="StumpsContainer" type="Node2D" parent="."]
+z_index = 10

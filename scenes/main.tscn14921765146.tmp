@@ -1,0 +1,290 @@
+[gd_scene load_steps=22 format=3 uid="uid://bpvtfqgjxwtl5"]
+
+[ext_resource type="Script" uid="uid://0k0tnhqdf0q4" path="res://scripts/Main.gd" id="1_85g3d"]
+[ext_resource type="Texture2D" uid="uid://dowsi8j1ngfhe" path="res://assets/textures/table.webp" id="1_o5qli"]
+[ext_resource type="Texture2D" uid="uid://c71k4n3ww8bau" path="res://assets/textures/shelf.webp" id="2_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://c25nnyhe56vyh" path="res://scenes/Letter.tscn" id="2_a8y0u"]
+[ext_resource type="PackedScene" uid="uid://cueq1hy3n0m02" path="res://scenes/BackgroundLayer.tscn" id="2_dp3eg"]
+[ext_resource type="PackedScene" uid="uid://bfqxtfr81de6x" path="res://scenes/Stump.tscn" id="3_sugp2"]
+[ext_resource type="Texture2D" uid="uid://7r5lo1pkqa1d" path="res://assets/textures/bush1.png" id="5_jbj1t"]
+[ext_resource type="Shader" uid="uid://cbcmjgbarfk2v" path="res://assets/shaders/shaders.gdshader" id="5_muem4"]
+[ext_resource type="Texture2D" uid="uid://dpvpkdldwbdq" path="res://assets/textures/bush2.png" id="6_muem4"]
+[ext_resource type="AudioStream" uid="uid://b5dkapmr0turh" path="res://assets/sounds/ForestMialSoundMain.mp3" id="7_85g3d"]
+[ext_resource type="AudioStream" uid="uid://d3upkp6bxdhvr" path="res://assets/sounds/letter_appear.mp3" id="7_tipki"]
+[ext_resource type="AudioStream" uid="uid://cytmutlo02y8a" path="res://assets/sounds/click.mp3" id="8_85g3d"]
+[ext_resource type="Script" uid="uid://bhx2l5o1sonbd" path="res://scripts/TableManager.gd" id="9_dp3eg"]
+[ext_resource type="AudioStream" uid="uid://bd1o3d1ahh43t" path="res://assets/sounds/kalimba4.mp3" id="10_eb6dy"]
+[ext_resource type="AudioStream" uid="uid://bufad8gqyfysl" path="res://assets/sounds/kalimba2.mp3" id="11_trceg"]
+[ext_resource type="AudioStream" uid="uid://bu6u172rtfs4n" path="res://assets/sounds/takeTheLetter2.mp3" id="12_a8y0u"]
+[ext_resource type="Texture2D" uid="uid://bfkt8ndoou74c" path="res://assets/textures/Lens.png" id="12_eb6dy"]
+[ext_resource type="PackedScene" uid="uid://bhhhx77l4ana2" path="res://scenes/Vignette.tscn" id="17_muem4"]
+[ext_resource type="PackedScene" uid="uid://cl2meh17jgl45" path="res://scenes/Vignette2.tscn" id="19_0ld40"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dp3eg"]
+shader = ExtResource("5_muem4")
+shader_parameter/wind_strength = 0.028
+shader_parameter/wind_speed = 2.5
+shader_parameter/wave_density = 1.004
+shader_parameter/bend_curve = 1.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0ld40"]
+shader = ExtResource("5_muem4")
+shader_parameter/wind_strength = 0.03
+shader_parameter/wind_speed = 2.641
+shader_parameter/wave_density = 1.0
+shader_parameter/bend_curve = 0.965
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_85g3d")
+letter_scene = ExtResource("2_a8y0u")
+stump_scene = ExtResource("3_sugp2")
+stump_textures = null
+stamp_textures = null
+
+[node name="BackgroundLayer" parent="." instance=ExtResource("2_dp3eg")]
+layer = -5
+
+[node name="Stumps" type="Node2D" parent="."]
+visible = false
+z_index = 1
+
+[node name="Stump1" parent="Stumps" instance=ExtResource("3_sugp2")]
+
+[node name="Stump2" parent="Stumps" instance=ExtResource("3_sugp2")]
+
+[node name="Stump3" parent="Stumps" instance=ExtResource("3_sugp2")]
+
+[node name="ShelfSlots" type="Node2D" parent="."]
+visible = false
+position = Vector2(144.605, 636.38)
+
+[node name="ShelfSlots2" type="Node2D" parent="."]
+visible = false
+position = Vector2(240, 636.38)
+
+[node name="ShelfSlots3" type="Node2D" parent="."]
+visible = false
+position = Vector2(332, 636.38)
+
+[node name="ShelfSlots4" type="Node2D" parent="."]
+visible = false
+position = Vector2(431, 636.38)
+
+[node name="ShelfSlots5" type="Node2D" parent="."]
+visible = false
+position = Vector2(532, 636.38)
+
+[node name="Bushes" type="Node2D" parent="."]
+z_index = 11
+
+[node name="bush1" type="Sprite2D" parent="Bushes"]
+material = SubResource("ShaderMaterial_dp3eg")
+position = Vector2(31.8775, 387.8)
+scale = Vector2(0.144188, 0.158322)
+texture = ExtResource("5_jbj1t")
+
+[node name="bush2" type="Sprite2D" parent="Bushes"]
+material = SubResource("ShaderMaterial_0ld40")
+position = Vector2(1206.45, 393.818)
+scale = Vector2(0.156492, 0.175383)
+texture = ExtResource("6_muem4")
+
+[node name="LettersContainer" type="Node2D" parent="."]
+z_index = 32
+
+[node name="Table" type="TextureRect" parent="."]
+z_index = 30
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -2.0
+offset_top = 153.0
+offset_right = 1.265
+offset_bottom = 154.46
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(393.245, 393.245)
+mouse_filter = 2
+texture = ExtResource("1_o5qli")
+expand_mode = 2
+stretch_mode = 6
+script = ExtResource("9_dp3eg")
+
+[node name="Shelf2" type="TextureRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -43.19
+offset_top = 225.415
+offset_right = 1492.81
+offset_bottom = 1249.42
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.515, 0.515)
+texture = ExtResource("2_0wfyh")
+stretch_mode = 6
+
+[node name="ReadingArea" type="Marker2D" parent="."]
+position = Vector2(613, 494)
+
+[node name="Shelf" type="Node2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="Shelf"]
+z_index = 30
+position = Vector2(395.875, 523)
+scale = Vector2(0.527181, 0.443359)
+texture = ExtResource("2_0wfyh")
+
+[node name="Vignette" parent="." instance=ExtResource("17_muem4")]
+layer = 35
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="Vignette3" parent="CanvasLayer2" instance=ExtResource("19_0ld40")]
+z_index = 60
+
+[node name="UI" type="CanvasLayer" parent="."]
+layer = 36
+
+[node name="TopBar" type="HBoxContainer" parent="UI"]
+visible = false
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ScoreLabel" type="Label" parent="UI/TopBar"]
+layout_mode = 2
+text = "Очки: 0"
+
+[node name="LettersCountLabel" type="Label" parent="UI/TopBar"]
+layout_mode = 2
+
+[node name="ProgressLabel" type="Label" parent="UI/TopBar"]
+layout_mode = 2
+text = "Осталось: 7"
+
+[node name="HintLabel" type="Label" parent="UI"]
+visible = false
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="DeferButton" type="Button" parent="UI"]
+visible = false
+offset_left = 384.0
+offset_right = 392.0
+offset_bottom = 40.0
+
+[node name="ScoreLabel" type="Label" parent="UI"]
+offset_top = 73.0
+offset_right = 40.0
+offset_bottom = 96.0
+
+[node name="DayLabel" type="Label" parent="UI"]
+offset_top = 8.0
+offset_right = 78.0
+offset_bottom = 31.0
+text = "День 1 / 5"
+
+[node name="ReputationLabel" type="Label" parent="UI"]
+offset_left = 147.0
+offset_top = 8.0
+offset_right = 278.0
+offset_bottom = 31.0
+text = "Репутация: ⭐ 10"
+
+[node name="PostponeButton" type="Button" parent="UI"]
+visible = false
+offset_left = 933.0
+offset_top = 511.0
+offset_right = 1023.0
+offset_bottom = 542.0
+text = "Отложить"
+
+[node name="EndDayPanel" type="Control" parent="UI"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PostponeLabel" type="Label" parent="UI"]
+visible = false
+offset_left = 541.0
+offset_top = 55.0
+offset_right = 581.0
+offset_bottom = 78.0
+
+[node name="BGMusic" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_85g3d")
+
+[node name="LetterAppearSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_tipki")
+
+[node name="ClickSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("8_85g3d")
+pitch_scale = 0.92
+attenuation = 4.28709
+
+[node name="LetterView" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="Panel" type="PanelContainer" parent="LetterView"]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="MarginContainer" type="MarginContainer" parent="LetterView/Panel"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LetterView/Panel/MarginContainer"]
+layout_mode = 2
+
+[node name="SenderLabel" type="Label" parent="LetterView/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="AddressLabel" type="Label" parent="LetterView/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="BodyLabel" type="Label" parent="LetterView/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="CloseButton" type="Button" parent="LetterView/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="DarkOverlay" type="ColorRect" parent="CanvasLayer"]
+visible = false
+z_index = 10
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.624)
+
+[node name="SFX" type="Node2D" parent="."]
+visible = false
+
+[node name="Correct" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("10_eb6dy")
+
+[node name="Wrong" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("11_trceg")
+
+[node name="PickUp" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("12_a8y0u")
+
+[node name="Vignette2" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(641.11, 363.825)
+scale = Vector2(0.835, 0.70083)
+texture = ExtResource("12_eb6dy")
+
+[node name="StumpsContainer" type="Node2D" parent="."]
+z_index = 10
+
+[node name="Marker2D" type="Marker2D" parent="."]
+position = Vector2(177, 647)

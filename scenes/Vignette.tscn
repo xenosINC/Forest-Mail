@@ -1,0 +1,37 @@
+[gd_scene load_steps=4 format=3 uid="uid://bhhhx77l4ana2"]
+
+[ext_resource type="Script" uid="uid://cihkxcw3r7i18" path="res://scripts/vignette.gd" id="1_vgomy"]
+[ext_resource type="Texture2D" uid="uid://g7g3a8osjynf" path="res://assets/textures/Lens.webp" id="2_vgomy"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_50qxb"]
+
+[node name="Vignette" type="CanvasLayer"]
+script = ExtResource("1_vgomy")
+
+[node name="VignetteRect" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -43.8095
+offset_top = -31.4286
+offset_right = -43.8096
+offset_bottom = -31.4286
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_vgomy")
+expand_mode = 2
+
+[node name="VignetteRect2" type="TextureRect" parent="."]
+visible = false
+modulate = Color(1, 1, 1, 0.45098)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -60.0
+offset_top = -63.0
+offset_right = -0.329956
+offset_bottom = 2.81
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("CompressedTexture2D_50qxb")
+expand_mode = 2
