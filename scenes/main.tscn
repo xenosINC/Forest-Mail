@@ -22,8 +22,8 @@
 [ext_resource type="AudioStream" uid="uid://05x6fcg12meh" path="res://assets/sounds/pencil2.ogg" id="16_kmb1v"]
 [ext_resource type="PackedScene" uid="uid://bhhhx77l4ana2" path="res://scenes/Vignette.tscn" id="17_muem4"]
 [ext_resource type="Texture2D" uid="uid://defes1hiqak7f" path="res://assets/textures/liner.webp" id="17_pibwh"]
-[ext_resource type="FontFile" uid="uid://brphb7yjxucem" path="res://assets/fonts/Gudea-Bold.ttf" id="18_dgi5k"]
 [ext_resource type="FontFile" uid="uid://cgdap0tx1e1iy" path="res://assets/fonts/RubikBubbles-Regular.ttf" id="18_fuf3a"]
+[ext_resource type="FontFile" uid="uid://d006smtcu0mjy" path="res://assets/fonts/Pangolin-Regular.ttf" id="18_j8jky"]
 [ext_resource type="PackedScene" uid="uid://cl2meh17jgl45" path="res://scenes/Vignette2.tscn" id="19_0ld40"]
 [ext_resource type="Texture2D" uid="uid://c3dcgk82rlrpt" path="res://assets/textures/Button.webp" id="19_c6pm6"]
 [ext_resource type="Texture2D" uid="uid://dyua85b5jccao" path="res://assets/textures/bush1.webp" id="22_pibwh"]
@@ -123,8 +123,8 @@ anchor_right = 1.0
 offset_bottom = 114.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(0.819608, 0.686275, 0.533333, 1)
-theme_override_fonts/font = ExtResource("18_dgi5k")
-theme_override_font_sizes/font_size = 34
+theme_override_fonts/font = ExtResource("18_j8jky")
+theme_override_font_sizes/font_size = 39
 text = "hghjghg"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -297,8 +297,8 @@ layout_mode = 2
 [node name="DayLabel" type="Label" parent="UI/DayBoxContainer"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.996078, 0.819608, 0.670588, 1)
-theme_override_fonts/font = ExtResource("18_dgi5k")
-theme_override_font_sizes/font_size = 26
+theme_override_fonts/font = ExtResource("18_j8jky")
+theme_override_font_sizes/font_size = 31
 text = "День 1 / 5"
 
 [node name="RepBoxContainer" type="HBoxContainer" parent="UI"]
@@ -318,8 +318,8 @@ layout_mode = 2
 [node name="ReputationLabel" type="Label" parent="UI/RepBoxContainer"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.823529, 0.670588, 1)
-theme_override_fonts/font = ExtResource("18_dgi5k")
-theme_override_font_sizes/font_size = 26
+theme_override_fonts/font = ExtResource("18_j8jky")
+theme_override_font_sizes/font_size = 31
 text = "Репутация:  10"
 vertical_alignment = 1
 
@@ -355,7 +355,7 @@ offset_left = 626.0
 offset_top = 48.0
 offset_right = 666.0
 offset_bottom = 71.0
-theme_override_fonts/font = ExtResource("18_dgi5k")
+theme_override_fonts/font = ExtResource("18_j8jky")
 
 [node name="HintButton" type="Button" parent="UI"]
 anchors_preset = 7

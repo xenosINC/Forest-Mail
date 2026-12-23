@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://4huwgp44v07g" path="res://assets/textures/OpenLetter2.webp" id="6_bwjek"]
 [ext_resource type="Texture2D" uid="uid://dc1du44ho88fd" path="res://assets/textures/Stamps/boar_stamp.png" id="6_i382k"]
 [ext_resource type="Texture2D" uid="uid://cy0ta2ynk011j" path="res://assets/textures/Stamps/StampSmall.webp" id="6_nllnb"]
-[ext_resource type="FontFile" uid="uid://brphb7yjxucem" path="res://assets/fonts/Gudea-Bold.ttf" id="9_bwjek"]
+[ext_resource type="FontFile" uid="uid://d006smtcu0mjy" path="res://assets/fonts/Pangolin-Regular.ttf" id="9_bwjek"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_flwo1"]
 
@@ -52,7 +52,7 @@ theme_override_colors/default_color = Color(0.188235, 0.188235, 0.192157, 1)
 theme_override_colors/font_outline_color = Color(0.976471, 0.878431, 0.654902, 1)
 theme_override_constants/outline_size = 5
 theme_override_fonts/normal_font = ExtResource("9_bwjek")
-theme_override_font_sizes/normal_font_size = 16
+theme_override_font_sizes/normal_font_size = 21
 bbcode_enabled = true
 scroll_active = false
 autowrap_mode = 2

@@ -1,10 +1,11 @@
-[gd_scene load_steps=9 format=3 uid="uid://bgh831drkow6"]
+[gd_scene load_steps=10 format=3 uid="uid://bgh831drkow6"]
 
 [ext_resource type="Script" uid="uid://u7kf54rr6ajk" path="res://scripts/day_summary.gd" id="1_3f5sj"]
 [ext_resource type="Texture2D" uid="uid://c5kmvbicmfky2" path="res://assets/textures/backgrounds/night_13.webp" id="2_0vqkn"]
 [ext_resource type="Texture2D" uid="uid://uje7bufipjdb" path="res://assets/textures/backgrounds/dop_night.webp" id="3_8520e"]
 [ext_resource type="FontFile" uid="uid://cgdap0tx1e1iy" path="res://assets/fonts/RubikBubbles-Regular.ttf" id="3_p1ge8"]
 [ext_resource type="Texture2D" uid="uid://c3dcgk82rlrpt" path="res://assets/textures/Button.webp" id="5_0vqkn"]
+[ext_resource type="FontFile" uid="uid://d006smtcu0mjy" path="res://assets/fonts/Pangolin-Regular.ttf" id="5_8520e"]
 [ext_resource type="FontFile" uid="uid://brphb7yjxucem" path="res://assets/fonts/Gudea-Bold.ttf" id="5_p1ge8"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_p1ge8"]
@@ -76,8 +77,8 @@ offset_bottom = 224.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_outline_color = Color(0.321569, 0.247059, 0.168627, 1)
-theme_override_fonts/font = ExtResource("5_p1ge8")
-theme_override_font_sizes/font_size = 28
+theme_override_fonts/font = ExtResource("5_8520e")
+theme_override_font_sizes/font_size = 33
 text = "Сегодня ночью..."
 horizontal_alignment = 1
 
@@ -91,8 +92,8 @@ offset_right = 1281.0
 offset_bottom = 307.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(0.321569, 0.247059, 0.168627, 1)
-theme_override_fonts/font = ExtResource("5_p1ge8")
-theme_override_font_sizes/font_size = 28
+theme_override_fonts/font = ExtResource("5_8520e")
+theme_override_font_sizes/font_size = 33
 text = "Очки: ..."
 horizontal_alignment = 1
 
@@ -106,8 +107,8 @@ offset_right = 1285.0
 offset_bottom = 379.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(0.321569, 0.247059, 0.168627, 1)
-theme_override_fonts/font = ExtResource("5_p1ge8")
-theme_override_font_sizes/font_size = 28
+theme_override_fonts/font = ExtResource("5_8520e")
+theme_override_font_sizes/font_size = 33
 text = "Репутация: ..."
 horizontal_alignment = 1
 

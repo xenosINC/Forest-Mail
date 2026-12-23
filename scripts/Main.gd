@@ -131,7 +131,7 @@ func _ready() -> void:
 	postpone_label.name = "PostponeLabel"
 	postpone_label.text = "Какое письмо отложить?"
 	postpone_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var font = load("res://assets/fonts/Gudea-Bold.ttf")  
+	var font = load("res://assets/fonts/Pangolin-Regular.ttf")  
 	postpone_label.add_theme_font_override("font", font)
 	postpone_label.add_theme_font_size_override("font_size", 25)
 	postpone_label.add_theme_color_override("font_color", Color.WHITE)
@@ -601,7 +601,7 @@ func _show_floating_text(text: String):
 	label.text = text
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	var font = load("res://assets/fonts/Gudea-Bold.ttf") 
+	var font = load("res://assets/fonts/Pangolin-Regular.ttf") 
 	label.add_theme_font_override("font", font)
 	label.add_theme_font_size_override("font_size", 24)
 	label.add_theme_color_override("font_color", Color.WHITE)
